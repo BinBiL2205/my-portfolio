@@ -116,7 +116,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-[12px] border border-line bg-bg/50 p-3.5">
                   <p className="font-mono text-[11px] uppercase text-accent mb-1">
-                    Masalah
+                    Problem
                   </p>
                   <p className="text-xs sm:text-sm text-text-muted">
                     {active.problem}
@@ -124,7 +124,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
                 </div>
                 <div className="rounded-[12px] border border-line bg-bg/50 p-3.5">
                   <p className="font-mono text-[11px] uppercase text-accent mb-1">
-                    Peran
+                    Role
                   </p>
                   <p className="text-xs sm:text-sm text-text-muted">
                     {active.role}
@@ -132,7 +132,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
                 </div>
                 <div className="rounded-[12px] border border-line bg-bg/50 p-3.5 sm:col-span-2">
                   <p className="font-mono text-[11px] uppercase text-accent mb-1">
-                    Hasil
+                    Output
                   </p>
                   <p className="text-xs sm:text-sm text-text-muted">
                     {active.result}

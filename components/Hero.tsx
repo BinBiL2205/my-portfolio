@@ -1,8 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, Database, Globe, Server, Send } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Database,
+  Globe,
+  Send,
+  Server,
+} from "lucide-react";
+import { useState } from "react";
 import { Terminal } from "./Terminal";
 
 const FLOW_STEPS = [
@@ -10,25 +17,28 @@ const FLOW_STEPS = [
     id: "client",
     label: "Client",
     icon: Globe,
-    detail: "Placeholder: Request masuk dari browser / mobile app via HTTPS.",
+    detail: "A request is sent from a browser or mobile app over HTTPS.",
   },
   {
     id: "api",
     label: "API",
     icon: Server,
-    detail: "Placeholder: Validasi input, autentikasi, dan logika bisnis di server.",
+    detail:
+      "The server authenticates the user, validates input, and runs the business logic.",
   },
   {
     id: "database",
     label: "Database",
     icon: Database,
-    detail: "Placeholder: Query terindeks, transaksi aman, dan caching.",
+    detail:
+      "Data is handled with indexed queries, safe transactions, and caching where needed.",
   },
   {
     id: "response",
     label: "Response",
     icon: Send,
-    detail: "Placeholder: JSON terstruktur kembali dengan status code yang tepat.",
+    detail:
+      "The result is returned as structured JSON with the appropriate status code.",
   },
 ];
 
@@ -54,12 +64,13 @@ export function Hero() {
           </p>
 
           <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] font-semibold leading-[1.08] tracking-tight text-text">
-            Fullstack developer | Freelancer | Backend engineer 
+            Fullstack developer | Freelancer | Backend engineer
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg text-text-muted leading-relaxed">
-            Placeholder deskripsi singkat 1–2 kalimat tentang fokus arsitektur API,
-            database, dan keandalan sistem.
+            Focused on API architecture, database design, and system
+            reliability. I build backend services that are fast, maintainable,
+            and ready to scale.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -67,14 +78,14 @@ export function Hero() {
               href="#projects"
               className="inline-flex items-center gap-2 rounded-[12px] border border-accent-line bg-accent px-5 py-3 text-sm font-semibold text-bg hover:brightness-110 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
-              Lihat project
+              See my work
               <ArrowDown className="h-4 w-4" />
             </a>
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-[12px] border border-line bg-card px-5 py-3 text-sm font-medium text-text hover:border-accent-line transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              Hubungi saya
+              contact
             </a>
           </div>
         </motion.div>
@@ -93,7 +104,7 @@ export function Hero() {
       <div className="mt-12 rounded-[12px] border border-line bg-card p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-2">
           <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
-            Alur Request (klik node)
+            Request Flow (click node)
           </span>
           <span className="font-mono text-xs text-accent">
             0{activeStep + 1} / 0{FLOW_STEPS.length}
@@ -121,8 +132,12 @@ export function Hero() {
                       className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_10px_#BDA32D]"
                     />
                   )}
-                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-accent" : ""}`} />
-                  <span className="font-mono text-xs sm:text-sm font-medium">{step.label}</span>
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${isActive ? "text-accent" : ""}`}
+                  />
+                  <span className="font-mono text-xs sm:text-sm font-medium">
+                    {step.label}
+                  </span>
                 </button>
                 {idx < FLOW_STEPS.length - 1 && (
                   <ArrowRight className="hidden sm:block h-4 w-4 shrink-0 text-text-muted/60" />

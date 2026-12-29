@@ -6,7 +6,7 @@ import { useReducedMotion } from "framer-motion";
 const LINES = [
   "$ npm install nabil",
   "added 1 developer in 2s",
-  "✔ backend, database, frontend siap dipakai",
+  "✔ backend, database, frontend ready",
   "$ ",
 ];
 

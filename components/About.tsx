@@ -14,8 +14,8 @@ const cards = [
     title: "Tech Stack",
     icon: Layers,
     span: "md:col-span-2",
-    body: "[Placeholder: Bahasa, framework, database, Docker, Redis, dll.]",
-    tags: ["TypeScript", "Node.js", "PostgreSQL", "Next.js", "Docker"],
+    body: "Membangun aplikasi web dengan TypeScript, fokus pada backend dan desain database.",
+    tags: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Docker"],
   },
   {
     title: "Experiences",

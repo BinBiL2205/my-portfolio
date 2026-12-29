@@ -25,17 +25,17 @@ export function Jokes({ found, onFound }: JokesProps) {
 
   return (
     <section
-      id="tebak-tebakan"
+      id="guess-the-answer"
       className="relative mx-auto max-w-[1080px] px-4 sm:px-6 py-14 sm:py-24"
     >
       <PeekCharacter id="jokes" side="right" found={found} onFound={onFound} />
 
       <div className="mb-8 space-y-2">
         <p className="font-mono text-xs uppercase tracking-wider text-accent">
-          03 / Tebak-tebakan
+          03 / Guess the Answer
         </p>
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text">
-          Istirahat Sebentar
+          Take a break with some <span className="font-mono text-emerald-500">fun</span>
         </h2>
       </div>
 

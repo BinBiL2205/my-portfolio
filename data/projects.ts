@@ -3,26 +3,24 @@ export type Project = {
   label: string;
   status?: string;
   title: string;
-  summary: string;
   problem: string;
   role: string;
   stack: string[];
   result: string;
   images: string[];
-  architecturePlaceholder: string;
-  erdPlaceholder: string;
 };
 
 export const projects: Project[] = [
   {
     id: "kasir-pos",
-    label: "Kasio POS",
-    title: "Kasio POS — Sistem Transaksi & Stok",
-    summary: "Placeholder ringkasan singkat untuk project Kasio POS.",
-    problem: "Placeholder: Masalah yang diselesaikan oleh sistem kasir ini.",
-    role: "Backend & Fullstack Developer",
+    label: "Kasio (POS)",
+    title: "Kasio (POS)",
+    problem:
+      "Pemilik usaha kesulitan mengawasi kasir, pencatatan pendapatan rawan hilang, dan menu sulit dikelola.",
+    role: "Frontend & Database",
     stack: ["Node.js", "PostgreSQL", "TypeScript", "Supabase"],
-    result: "Placeholder: Dampak / hasil terukur (contoh: latensi, kecepatan transaksi).",
+    result:
+      "Aplikasi kasir yang mencatat transaksi secara terpusat sehingga pendapatan lebih mudah dipantau, serta memudahkan pengelolaan menu.",
     images: [
       "/images/projects/Kasio/1793186559260.jfif",
       "/images/projects/Kasio/1793186559270.jfif",
@@ -36,40 +34,51 @@ export const projects: Project[] = [
       "/images/projects/Kasio/1793186559600.jfif",
       "/images/projects/Kasio/1793186559630.jfif",
     ],
-    architecturePlaceholder: "[ Diagram Arsitektur Kasio POS ]",
-    erdPlaceholder: "[ Diagram ERD Kasio POS ]",
   },
   {
     id: "booking-tiket",
-    label: "Booking Tiket",
-    title: "Booking Tiket — Reservasi & Pembayaran",
-    summary: "Placeholder ringkasan singkat untuk project Booking Tiket.",
-    problem: "Placeholder: Masalah double-booking dan race condition saat checkout.",
-    role: "Backend Developer",
+    label: "Event Tiket",
+    title: "Event Tiket",
+    problem:
+      "Admin event/EO sulit mengelola event yang akan datang dan menghitung tiket terjual.",
+    role: "Fullstack",
     stack: ["Node.js", "PostgreSQL", "docker", "Payment Gateway"],
-    result: "Placeholder: Dampak / hasil terukur setelah implementasi locking.",
+    result:
+      "Platform untuk mengelola jadwal dan data event serta memantau jumlah tiket terjual dalam satu tempat.",
     images: [
-      "/images/projects/tiket/screenshot-1798188472859.png",
-      "/images/projects/tiket/Screenshot_25-12-2026_151540_booking-tiket-sistem.vercel.app.jpeg",
       "/images/projects/tiket/Screenshot_25-12-2026_153852_booking-tiket-sistem.vercel.app.jpeg",
       "/images/projects/tiket/Screenshot_25-12-2026_153944_booking-tiket-sistem.vercel.app.jpeg",
       "/images/projects/tiket/Screenshot_25-12-2026_154011_booking-tiket-sistem.vercel.app.jpeg",
       "/images/projects/tiket/Screenshot_25-12-2026_154155_booking-tiket-sistem.vercel.app.jpeg",
-      "/images/projects/tiket/Screenshot_25-12-2026_16136_booking-tiket-sistem.vercel.app.jpeg",
     ],
-    architecturePlaceholder: "[ Diagram Arsitektur Booking Tiket ]",
-    erdPlaceholder: "[ Diagram ERD Booking Tiket ]",
+  },
+  {
+    id: "LMS",
+    label: "LMS",
+    status: "WIP (landing page)",
+    title: "LMS",
+    problem: "Sulit menjangkau pasar yang lebih luas.",
+    role: "Frontend",
+    stack: ["Next.js", "drizzle", "PostgreSQL", "Tailwind CSS"],
+    result:
+      "Platform belajar online yang membantu kursus dikenal dan diakses lebih banyak orang.",
+    images: [
+      "/images/projects/LMS/screenshot-1798637318309.png",
+      "/images/projects/LMS/screenshot-1798637355758.png",
+      "/images/projects/LMS/screenshot-1798637376595.png",
+      "/images/projects/LMS/screenshot-1798637416177.png",
+    ],
   },
   {
     id: "inventory",
-    label: "Inventory",
-    status: "Sedang dikerjakan",
-    title: "Inventory — Manajemen Gudang",
-    summary: "Placeholder ringkasan singkat untuk project Inventory yang sedang berjalan.",
-    problem: "Placeholder: Pelacakan stok masuk/keluar lintas cabang secara real-time.",
-    role: "Fullstack Developer",
-    stack: ["Nest.js", "Kysely", "PostgreSQL", "Tailwind CSS"],
-    result: "Placeholder: Target hasil akhir saat proyek selesai.",
+    label: "Inventory Gudang",
+    status: "WIP (fase: feat/master-data-core-inventory-engine)",
+    title: "Inventory Gudang",
+    problem: "Barang masuk dan keluar gudang sulit diorganisir.",
+    role: "Fullstack",
+    stack: ["TypeScript", "React", "NestJS", "Kysely", "PostgreSQL"],
+    result:
+      "Sistem yang mencatat pergerakan barang secara terstruktur sehingga stok lebih mudah dilacak.",
     images: [
       "/images/projects/Inventory/Screenshot_30-12-2026_202210_localhost.jpeg",
       "/images/projects/Inventory/Screenshot_30-12-2026_202211_localhost.jpeg",
@@ -78,26 +87,5 @@ export const projects: Project[] = [
       "/images/projects/Inventory/Screenshot_30-12-2026_202244_localhost.jpeg",
       "/images/projects/Inventory/Screenshot_30-12-2026_20233_localhost.jpeg",
     ],
-    architecturePlaceholder: "[ Diagram Arsitektur Inventory ]",
-    erdPlaceholder: "[ Diagram ERD Inventory ]",
-  },
-  {
-    id: "LMS",
-    label: "LMS",
-    status: "Sedang dikerjakan",
-    title: "LMS — Sistem Manajemen Learning",
-    summary: "Placeholder ringkasan singkat untuk project LMS yang sedang berjalan.",
-    problem: "Placeholder: Pengelolaan kursus dan evaluasi siswa secara digital.",
-    role: "Fullstack Developer",
-    stack: ["Next.js", "drizzle", "PostgreSQL", "Tailwind CSS"],
-    result: "Placeholder: Target hasil akhir saat proyek selesai.",
-    images: [
-      "/images/projects/LMS/screenshot-1798637318309.png",
-      "/images/projects/LMS/screenshot-1798637355758.png",
-      "/images/projects/LMS/screenshot-1798637376595.png",
-      "/images/projects/LMS/screenshot-1798637416177.png",
-    ],
-    architecturePlaceholder: "[ Diagram Arsitektur LMS ]",
-    erdPlaceholder: "[ Diagram ERD LMS ]",
   },
 ];

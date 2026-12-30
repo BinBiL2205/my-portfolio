@@ -76,7 +76,7 @@ export function Hero({ found, onFound }: HeroProps) {
           <p className="max-w-xl text-base sm:text-lg text-text-muted leading-relaxed">
             Focused on API architecture, database design, and system
             reliability. I build backend services that are fast, maintainable,
-            and ready to scale.
+            and ready to scale — Honestly, I started with good vibes. Now I&apos;m learning to back them up with good code.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

@@ -2,8 +2,8 @@
 
 import { projects } from "@/data/projects";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Network, Table2 } from "lucide-react";
-import { useState } from "react";
+import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import { useEffect, useState } from "react";
 import { PeekCharacter } from "./PeekCharacter";
 
 type ProjectsProps = {
@@ -14,6 +14,7 @@ type ProjectsProps = {
 export function Projects({ found, onFound }: ProjectsProps) {
   const [activeId, setActiveId] = useState(projects[0].id);
   const [imageIndex, setImageIndex] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
   const prefersReduced = useReducedMotion();
   const active = projects.find((p) => p.id === activeId) ?? projects[0];
   const images = active.images;
@@ -22,6 +23,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
   const handleSelectProject = (id: string) => {
     setActiveId(id);
     setImageIndex(0);
+    setIsZoomed(false);
   };
 
   const handlePrevImage = () => {
@@ -31,6 +33,21 @@ export function Projects({ found, onFound }: ProjectsProps) {
   const handleNextImage = () => {
     setImageIndex((prev) => (prev + 1) % images.length);
   };
+
+  useEffect(() => {
+    if (!isZoomed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsZoomed(false);
+      if (e.key === "ArrowLeft") {
+        setImageIndex((prev) => (prev - 1 + images.length) % images.length);
+      }
+      if (e.key === "ArrowRight") {
+        setImageIndex((prev) => (prev + 1) % images.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isZoomed, images.length]);
 
   return (
     <section
@@ -106,13 +123,24 @@ export function Projects({ found, onFound }: ProjectsProps) {
             {/* Screenshot gallery */}
             <div className="lg:col-span-6 space-y-3">
               <div className="relative overflow-hidden rounded-[12px] border border-line bg-bg group">
-                <div className="aspect-[16/10] w-full overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setIsZoomed(true)}
+                  aria-label="Zoom screenshot"
+                  className="relative flex aspect-[16/10] w-full cursor-zoom-in items-center justify-center overflow-hidden bg-bg p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
                   <img
                     src={currentImage}
                     alt={`${active.title} screenshot ${imageIndex + 1}`}
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                </div>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-bg/85 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                  </span>
+                </button>
 
                 {images.length > 1 && (
                   <>
@@ -157,7 +185,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
                         src={img}
                         alt=""
                         aria-hidden="true"
-                        className="h-12 w-20 object-cover object-top"
+                        className="h-12 w-20 bg-bg object-contain p-0.5"
                       />
                     </button>
                   ))}
@@ -178,9 +206,6 @@ export function Projects({ found, onFound }: ProjectsProps) {
                     </span>
                   )}
                 </div>
-                <p className="text-sm sm:text-base text-text-muted">
-                  {active.summary}
-                </p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
@@ -202,7 +227,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
                 </div>
                 <div className="rounded-[12px] border border-line bg-bg/50 p-3.5 sm:col-span-2">
                   <p className="font-mono text-[11px] uppercase text-accent mb-1">
-                    Output
+                    {active.status ? "Output (target)" : "Output"}
                   </p>
                   <p className="text-xs sm:text-sm text-text-muted">
                     {active.result}
@@ -222,25 +247,73 @@ export function Projects({ found, onFound }: ProjectsProps) {
               </div>
             </div>
           </div>
-
-          {/* Diagram placeholders */}
-          <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-line">
-            <div className="wireframe-box rounded-[12px] p-6 flex flex-col items-center justify-center gap-2 min-h-[140px]">
-              <Network className="h-5 w-5 text-text-muted/70" />
-              <span className="font-mono text-xs text-text-muted text-center">
-                {active.architecturePlaceholder}
-              </span>
-            </div>
-            <div className="wireframe-box rounded-[12px] p-6 flex flex-col items-center justify-center gap-2 min-h-[140px]">
-              <Table2 className="h-5 w-5 text-text-muted/70" />
-              <span className="font-mono text-xs text-text-muted text-center">
-                {active.erdPlaceholder}
-              </span>
-            </div>
-          </div>
         </motion.div>
       </AnimatePresence>
       </div>
+
+      {/* Lightbox zoom modal */}
+      <AnimatePresence>
+        {isZoomed && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${active.title} screenshot ${imageIndex + 1}`}
+            initial={prefersReduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setIsZoomed(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-sm"
+          >
+            <button
+              type="button"
+              onClick={() => setIsZoomed(false)}
+              aria-label="Close zoomed image"
+              className="fixed top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePrevImage();
+                  }}
+                  aria-label="Previous screenshot"
+                  className="fixed left-4 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleNextImage();
+                  }}
+                  aria-label="Next screenshot"
+                  className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
+            <img
+              src={currentImage}
+              alt={`${active.title} screenshot ${imageIndex + 1}`}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[88vh] max-w-[92vw] rounded-[12px] border border-line bg-bg object-contain shadow-2xl"
+            />
+
+            <span className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-line bg-card/90 px-3 py-1 font-mono text-xs text-text-muted">
+              {imageIndex + 1} / {images.length} · Esc untuk tutup
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

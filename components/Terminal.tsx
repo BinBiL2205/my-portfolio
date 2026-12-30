@@ -23,17 +23,34 @@ export function Terminal() {
       return;
     }
 
-    let index = 0;
-    const timer = setInterval(() => {
-      index += 1;
-      setDisplayed(fullText.slice(0, index));
-      if (index >= fullText.length) {
-        clearInterval(timer);
-        setDone(true);
-      }
-    }, 28);
+    let typeTimer: ReturnType<typeof setInterval> | undefined;
+    let restartTimer: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
 
-    return () => clearInterval(timer);
+    const startTyping = () => {
+      if (cancelled) return;
+      let index = 0;
+      setDisplayed("");
+      setDone(false);
+
+      typeTimer = setInterval(() => {
+        index += 1;
+        setDisplayed(fullText.slice(0, index));
+        if (index >= fullText.length) {
+          if (typeTimer) clearInterval(typeTimer);
+          setDone(true);
+          restartTimer = setTimeout(startTyping, 5000);
+        }
+      }, 28);
+    };
+
+    startTyping();
+
+    return () => {
+      cancelled = true;
+      if (typeTimer) clearInterval(typeTimer);
+      if (restartTimer) clearTimeout(restartTimer);
+    };
   }, [fullText, prefersReduced]);
 
   return (

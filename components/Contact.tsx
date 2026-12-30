@@ -92,11 +92,13 @@ export function Contact({
           </a>
 
           <a
-            href="#contact"
+            href="/cv/CV_ats%20(2).pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 rounded-[12px] border border-line bg-bg px-4 py-3 font-mono text-xs text-text hover:border-accent-line transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <FileText className="h-4 w-4 text-accent shrink-0" />
-            CV PDF (menyusul)
+            Download CV (PDF)
           </a>
         </div>
       </div>

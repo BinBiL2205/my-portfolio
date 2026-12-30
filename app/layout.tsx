@@ -14,7 +14,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Nabil — Fullstack Developer (Backend Focus)",
-  description: "Wireframe portofolio satu halaman untuk fullstack developer yang fokus di backend.",
+  description:
+    "Portfolio of Nabil, a fullstack developer focused on backend engineering, API architecture, and database design.",
+  icons: {
+    icon: "/images/profile/howitfeel.jpeg",
+    apple: "/images/profile/howitfeel.jpeg",
+  },
 };
 
 export default function RootLayout({

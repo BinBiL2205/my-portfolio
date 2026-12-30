@@ -55,8 +55,25 @@ export function Hero({ found, onFound }: HeroProps) {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1080px] px-4 sm:px-6 pt-14 sm:pt-20 pb-14 sm:pb-24"
+      className="relative mx-auto max-w-[1080px] px-4 sm:px-6 pt-14 sm:pt-20 pb-14 sm:pb-24"
     >
+      {/* Profile picture — top right below navbar */}
+      <div className="absolute top-2 right-4 sm:top-4 sm:right-6 z-18 group">
+        <div className="h-24 w-[78px] sm:h-28 sm:w-[90px] overflow-hidden rounded-[50%] border-2 border-accent-line bg-card shadow-md transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
+          <img
+            src="/images/profile/howitfeel.jpeg"
+            alt="Nabil profile picture"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-[8px] border border-accent-line bg-card px-2.5 py-1 font-mono text-[11px] text-accent opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
+        >
+          Hi, I&apos;m Nabil
+        </span>
+      </div>
+
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
         <motion.div
           className="lg:col-span-7 space-y-6"
@@ -65,8 +82,8 @@ export function Hero({ found, onFound }: HeroProps) {
           transition={{ duration: 0.35, ease: "easeOut" }}
         >
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 font-mono text-xs text-text-muted">
-            <span className="h-2 w-2 rounded-full bg-accent" />
-            WIREFRAME MODE · Konten menyusul
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            OPEN TO WORK · Backend &amp; Fullstack
           </p>
 
           <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] font-semibold leading-[1.08] tracking-tight text-text">

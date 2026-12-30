@@ -1,14 +1,21 @@
 {
-  "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts": {
-    "id": "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts",
+  "node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
     "files": [
-      "static/chunks/_app-pages-browser_node_modules_next_dist_client_dev_noop-turbopack-hmr_js.js"
+      "static/chunks/139.7a5a8e93a21948c1.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/646.f342b7cffc01feb0.js"
     ]
   },
   "node_modules\\react-activity-calendar\\build\\index.js -> ./Tooltip-d591d32b.js": {
-    "id": "node_modules\\react-activity-calendar\\build\\index.js -> ./Tooltip-d591d32b.js",
+    "id": 3380,
     "files": [
-      "static/chunks/_app-pages-browser_node_modules_react-activity-calendar_build_Tooltip-d591d32b_js.js"
+      "static/chunks/c16f53c3.d498b96b54ce5f8b.js",
+      "static/chunks/493.cdc465fa16a8cff0.js"
     ]
   }
 }

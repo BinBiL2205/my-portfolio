@@ -10,7 +10,13 @@ import {
   Server,
 } from "lucide-react";
 import { useState } from "react";
+import { PeekCharacter } from "./PeekCharacter";
 import { Terminal } from "./Terminal";
+
+type HeroProps = {
+  found: boolean;
+  onFound: () => void;
+};
 
 const FLOW_STEPS = [
   {
@@ -42,7 +48,7 @@ const FLOW_STEPS = [
   },
 ];
 
-export function Hero() {
+export function Hero({ found, onFound }: HeroProps) {
   const [activeStep, setActiveStep] = useState(0);
   const prefersReduced = useReducedMotion();
 
@@ -96,7 +102,16 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.08, ease: "easeOut" }}
         >
-          <Terminal />
+          <div className="relative">
+            <PeekCharacter
+              id="hero"
+              side="right"
+              found={found}
+              onFound={onFound}
+              className="-top-14.5 right-4 sm:-top-14.5 sm:right-6"
+            />
+            <Terminal />
+          </div>
         </motion.div>
       </div>
 

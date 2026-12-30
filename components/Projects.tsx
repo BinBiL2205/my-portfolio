@@ -2,7 +2,7 @@
 
 import { projects } from "@/data/projects";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Image as ImageIcon, Network, Table2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Network, Table2 } from "lucide-react";
 import { useState } from "react";
 import { PeekCharacter } from "./PeekCharacter";
 
@@ -13,21 +13,30 @@ type ProjectsProps = {
 
 export function Projects({ found, onFound }: ProjectsProps) {
   const [activeId, setActiveId] = useState(projects[0].id);
+  const [imageIndex, setImageIndex] = useState(0);
   const prefersReduced = useReducedMotion();
   const active = projects.find((p) => p.id === activeId) ?? projects[0];
+  const images = active.images;
+  const currentImage = images[imageIndex] ?? images[0];
+
+  const handleSelectProject = (id: string) => {
+    setActiveId(id);
+    setImageIndex(0);
+  };
+
+  const handlePrevImage = () => {
+    setImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNextImage = () => {
+    setImageIndex((prev) => (prev + 1) % images.length);
+  };
 
   return (
     <section
       id="projects"
       className="relative mx-auto max-w-[1080px] px-4 sm:px-6 py-14 sm:py-24"
     >
-      <PeekCharacter
-        id="projects"
-        side="right"
-        found={found}
-        onFound={onFound}
-      />
-
       <div className="mb-8 space-y-2">
         <p className="font-mono text-xs uppercase tracking-wider text-accent">
           01 / Projects
@@ -55,7 +64,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
               role="tab"
               type="button"
               aria-selected={isActive}
-              onClick={() => setActiveId(project.id)}
+              onClick={() => handleSelectProject(project.id)}
               className={`inline-flex items-center gap-2 rounded-[12px] border px-4 py-2 font-mono text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isActive
                   ? "border-accent-line bg-accent/15 text-text"
@@ -74,7 +83,16 @@ export function Projects({ found, onFound }: ProjectsProps) {
       </div>
 
       {/* Active panel */}
-      <AnimatePresence mode="wait">
+      <div className="relative">
+        <PeekCharacter
+          id="projects"
+          side="left"
+          found={found}
+          onFound={onFound}
+          className="top-12 -left-15 sm:-left-15"
+          imgClassName="rotate-270"
+        />
+        <AnimatePresence mode="wait">
         <motion.div
           key={active.id}
           role="tabpanel"
@@ -85,14 +103,66 @@ export function Projects({ found, onFound }: ProjectsProps) {
           className="rounded-[12px] border border-line bg-card p-5 sm:p-7 space-y-6"
         >
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Screenshot placeholder */}
-            <div className="lg:col-span-6 overflow-hidden rounded-[12px] border border-dashed border-line bg-bg/60 group">
-              <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 p-6 text-center transition-transform duration-300 group-hover:scale-[1.03]">
-                <ImageIcon className="h-8 w-8 text-text-muted/60" />
-                <span className="font-mono text-xs text-text-muted">
-                  {active.imagePlaceholder}
-                </span>
+            {/* Screenshot gallery */}
+            <div className="lg:col-span-6 space-y-3">
+              <div className="relative overflow-hidden rounded-[12px] border border-line bg-bg group">
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={currentImage}
+                    alt={`${active.title} screenshot ${imageIndex + 1}`}
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                {images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevImage}
+                      aria-label="Previous screenshot"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg/85 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextImage}
+                      aria-label="Next screenshot"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg/85 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                    <span className="absolute bottom-2 right-2 rounded-md border border-line bg-bg/85 px-2 py-0.5 font-mono text-[11px] text-text-muted">
+                      {imageIndex + 1} / {images.length}
+                    </span>
+                  </>
+                )}
               </div>
+
+              {images.length > 1 && (
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {images.map((img, idx) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={() => setImageIndex(idx)}
+                      aria-label={`View screenshot ${idx + 1}`}
+                      className={`shrink-0 overflow-hidden rounded-[8px] border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                        idx === imageIndex
+                          ? "border-accent ring-1 ring-accent"
+                          : "border-line opacity-60 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={img}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-12 w-20 object-cover object-top"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Meta */}
@@ -170,6 +240,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
           </div>
         </motion.div>
       </AnimatePresence>
+      </div>
     </section>
   );
 }

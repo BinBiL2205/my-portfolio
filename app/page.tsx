@@ -8,7 +8,7 @@ import { About } from "@/components/About";
 import { Jokes } from "@/components/Jokes";
 import { Contact } from "@/components/Contact";
 
-const TOTAL_CHARACTERS = 4;
+const TOTAL_CHARACTERS = 5;
 
 export default function HomePage() {
   const [foundIds, setFoundIds] = useState<string[]>([]);
@@ -21,7 +21,10 @@ export default function HomePage() {
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero
+          found={foundIds.includes("hero")}
+          onFound={() => markFound("hero")}
+        />
         <Projects
           found={foundIds.includes("projects")}
           onFound={() => markFound("projects")}

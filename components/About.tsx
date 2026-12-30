@@ -44,7 +44,7 @@ export function About({ found, onFound }: AboutProps) {
   return (
     <section
       id="about"
-      className="relative mx-auto max-w-[1080px] px-4 sm:px-6 py-14 sm:py-24"
+      className="relative mx-auto max-w-[1080px] px-4 sm:px-6 py-12 sm:py-22"
     >
       <PeekCharacter id="about" side="left" found={found} onFound={onFound} />
 

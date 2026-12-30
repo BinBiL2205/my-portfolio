@@ -11,7 +11,7 @@ type ContactProps = {
   totalCount: number;
 };
 
-const PLACEHOLDER_EMAIL = "nabil@example.com";
+const PLACEHOLDER_EMAIL = "nabil0522work@gmail.com";
 
 export function Contact({
   found,
@@ -36,8 +36,6 @@ export function Contact({
       id="contact"
       className="relative mx-auto max-w-[1080px] px-4 sm:px-6 pt-14 sm:pt-24 pb-20"
     >
-      <PeekCharacter id="contact" side="left" found={found} onFound={onFound} />
-
       <div className="rounded-[12px] border border-line bg-card p-6 sm:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
@@ -78,19 +76,19 @@ export function Contact({
           </button>
 
           <a
-            href="#contact"
+            href="https://github.com/BinBiL2205"
             className="flex items-center gap-2 rounded-[12px] border border-line bg-bg px-4 py-3 font-mono text-xs text-text hover:border-accent-line transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Github className="h-4 w-4 text-accent shrink-0" />
-            GitHub (placeholder)
+            github.com/BinBiL2205
           </a>
 
           <a
-            href="#contact"
+            href="https://www.linkedin.com/in/bintang-mutahari-453842190"
             className="flex items-center gap-2 rounded-[12px] border border-line bg-bg px-4 py-3 font-mono text-xs text-text hover:border-accent-line transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Linkedin className="h-4 w-4 text-accent shrink-0" />
-            LinkedIn (placeholder)
+            Bintang Mutahari
           </a>
 
           <a
@@ -103,7 +101,14 @@ export function Contact({
         </div>
       </div>
 
-      <footer className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-line pt-6 font-mono text-xs text-text-muted">
+      <footer className="relative mt-12 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-line pt-6 font-mono text-xs text-text-muted">
+        <PeekCharacter
+          id="contact"
+          side="right"
+          found={found}
+          onFound={onFound}
+          className="-top-15 right-5 sm:-top-15 sm:right-6"
+        />
         <span>© 2026 Nabil — Wireframe v1</span>
         <span>$ npm install nabil</span>
       </footer>

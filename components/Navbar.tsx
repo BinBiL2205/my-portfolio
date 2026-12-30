@@ -5,7 +5,6 @@ import Link from "next/link";
 const navItems = [
   { href: "#projects", label: "projects" },
   { href: "#about", label: "about" },
-  { href: "#tebak-tebakan", label: "tebak-tebakan" },
   { href: "#contact", label: "contact" },
 ];
 

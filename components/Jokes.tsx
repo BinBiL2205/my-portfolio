@@ -28,8 +28,6 @@ export function Jokes({ found, onFound }: JokesProps) {
       id="guess-the-answer"
       className="relative mx-auto max-w-[1080px] px-4 sm:px-6 py-14 sm:py-24"
     >
-      <PeekCharacter id="jokes" side="right" found={found} onFound={onFound} />
-
       <div className="mb-8 space-y-2">
         <p className="font-mono text-xs uppercase tracking-wider text-accent">
           03 / Guess the Answer
@@ -39,7 +37,14 @@ export function Jokes({ found, onFound }: JokesProps) {
         </h2>
       </div>
 
-      <div className="mx-auto max-w-xl" style={{ perspective: 1000 }}>
+      <div className="relative mx-auto max-w-xl" style={{ perspective: 1000 }}>
+        <PeekCharacter
+          id="jokes"
+          side="right"
+          found={found}
+          onFound={onFound}
+          className="-top-13 right-4 sm:-top-15 sm:right-6"
+        />
         <div
           className={`relative min-h-[200px] w-full transition-transform duration-300 preserve-3d ${
             flipped ? "rotate-y-180" : ""

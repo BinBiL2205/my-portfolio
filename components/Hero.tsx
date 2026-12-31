@@ -55,23 +55,25 @@ export function Hero({ found, onFound }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative mx-auto max-w-[1080px] px-4 sm:px-6 pt-14 sm:pt-20 pb-14 sm:pb-24"
+      className="relative mx-auto max-w-[1080px] px-4 sm:px-6 pt-8 sm:pt-20 pb-14 sm:pb-24"
     >
-      {/* Profile picture — top right below navbar */}
-      <div className="absolute top-2 right-4 sm:top-4 sm:right-6 z-18 group">
-        <div className="h-24 w-[78px] sm:h-28 sm:w-[90px] overflow-hidden rounded-[50%] border-2 border-accent-line bg-card shadow-md transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
-          <img
-            src="/images/profile/howitfeel.jpeg"
-            alt="Nabil profile picture"
-            className="h-full w-full object-cover object-top"
-          />
+      {/* Profile picture — top right below navbar on desktop */}
+      <div className="hidden lg:block lg:absolute lg:top-4 lg:right-6 z-18 group">
+        <div className="relative">
+          <div className="h-28 w-[90px] overflow-hidden rounded-[50%] border-2 border-accent-line bg-card shadow-md transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
+            <img
+              src="/images/profile/howitfeel.jpeg"
+              alt="Nabil profile picture"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-[8px] border border-accent-line bg-card px-2.5 py-1 font-mono text-[11px] text-accent opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
+          >
+            Hi, I&apos;m Nabil
+          </span>
         </div>
-        <span
-          role="tooltip"
-          className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-[8px] border border-accent-line bg-card px-2.5 py-1 font-mono text-[11px] text-accent opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
-        >
-          Hi, I&apos;m Nabil
-        </span>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -86,9 +88,28 @@ export function Hero({ found, onFound }: HeroProps) {
             OPEN TO WORK · Backend &amp; Fullstack
           </p>
 
-          <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] font-semibold leading-[1.08] tracking-tight text-text">
-            Fullstack developer | Freelancer | Backend engineer
-          </h1>
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="text-[32px] sm:text-[46px] lg:text-[60px] font-semibold leading-[1.08] tracking-tight text-text">
+              Fullstack developer | Freelancer | Backend engineer
+            </h1>
+
+            {/* Compact profile picture — right of heading on mobile/tablet */}
+            <div className="relative shrink-0 lg:hidden group">
+              <div className="h-24 w-[76px] sm:h-28 sm:w-[90px] overflow-hidden rounded-[50%] border-2 border-accent-line bg-card shadow-md transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
+                <img
+                  src="/images/profile/howitfeel.jpeg"
+                  alt="Nabil profile picture"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute right-0 top-full mt-1.5 whitespace-nowrap rounded-[8px] border border-accent-line bg-card px-2 py-0.5 font-mono text-[10px] text-accent opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
+              >
+                Hi, I&apos;m Nabil
+              </span>
+            </div>
+          </div>
 
           <p className="max-w-xl text-base sm:text-lg text-text-muted leading-relaxed">
             Focused on API architecture, database design, and system
@@ -143,12 +164,12 @@ export function Hero({ found, onFound }: HeroProps) {
           </span>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-3">
           {FLOW_STEPS.map((step, idx) => {
             const Icon = step.icon;
             const isActive = activeStep === idx;
             return (
-              <div key={step.id} className="flex sm:flex-1 items-center gap-3">
+              <div key={step.id} className="flex lg:flex-1 items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveStep(idx)}
@@ -172,7 +193,7 @@ export function Hero({ found, onFound }: HeroProps) {
                   </span>
                 </button>
                 {idx < FLOW_STEPS.length - 1 && (
-                  <ArrowRight className="hidden sm:block h-4 w-4 shrink-0 text-text-muted/60" />
+                  <ArrowRight className="hidden lg:block h-4 w-4 shrink-0 text-text-muted/60" />
                 )}
               </div>
             );

@@ -46,7 +46,7 @@ export function Jokes({ found, onFound }: JokesProps) {
           className="-top-13 right-4 sm:-top-15 sm:right-6"
         />
         <div
-          className={`relative min-h-[200px] w-full transition-transform duration-300 preserve-3d ${
+          className={`relative min-h-[240px] sm:min-h-[200px] w-full transition-transform duration-300 preserve-3d ${
             flipped ? "rotate-y-180" : ""
           }`}
         >

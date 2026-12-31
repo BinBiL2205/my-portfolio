@@ -106,8 +106,8 @@ export function Projects({ found, onFound }: ProjectsProps) {
           side="left"
           found={found}
           onFound={onFound}
-          className="top-12 -left-15 sm:-left-15"
-          imgClassName="rotate-270"
+          className="-top-13 right-4 lg:top-12 lg:-left-15 lg:right-auto"
+          imgClassName="lg:rotate-270"
         />
         <AnimatePresence mode="wait">
         <motion.div
@@ -283,7 +283,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
                     handlePrevImage();
                   }}
                   aria-label="Previous screenshot"
-                  className="fixed left-4 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="fixed left-2 sm:left-4 top-1/2 -translate-y-1/2 z-50 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-line bg-card/90 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -294,7 +294,7 @@ export function Projects({ found, onFound }: ProjectsProps) {
                     handleNextImage();
                   }}
                   aria-label="Next screenshot"
-                  className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-50 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-line bg-card/90 text-text hover:border-accent-line hover:text-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

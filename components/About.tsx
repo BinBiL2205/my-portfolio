@@ -97,13 +97,13 @@ export function About({ found, onFound }: AboutProps) {
         </h2>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {cards.map((card, idx) => {
           const Icon = card.icon;
           return (
             <motion.div
               key={card.title}
-              className={`rounded-[12px] border border-line bg-card p-5 sm:p-6 ${card.span}`}
+              className={`min-w-0 overflow-hidden rounded-[12px] border border-line bg-card p-5 sm:p-6 ${card.span}`}
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -216,7 +216,7 @@ export function About({ found, onFound }: AboutProps) {
               )}
 
               {card.heatmap && (
-                <div className="mt-4 overflow-x-auto pb-1">
+                <div className="mt-4 w-full max-w-full overflow-x-auto pb-2">
                   <GitHubCalendar
                     username="BinBiL2205"
                     colorScheme="dark"

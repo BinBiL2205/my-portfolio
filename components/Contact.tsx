@@ -46,13 +46,13 @@ export function Contact({
               <span className="font-mono text-emerald-500">GET</span> in touch
             </h2>
             <p className="text-sm sm:text-base text-text-muted max-w-md">
-              Placeholder ajakan singkat untuk kolaborasi, magang, atau diskusi
-              backend.
+              Open to fullstack &amp; backend roles, internships, freelance
+              projects, or just a good chat about APIs and database design.
             </p>
           </div>
 
           <div className="rounded-[12px] border border-dashed border-accent-line/70 bg-bg px-4 py-2.5 font-mono text-xs text-accent">
-            {foundCount}/{totalCount} karakter ditemukan
+            {foundCount}/{totalCount} characters found
           </div>
         </div>
 
@@ -115,7 +115,7 @@ export function Contact({
           onFound={onFound}
           className="-top-15 right-5 sm:-top-15 sm:right-6"
         />
-        <span>© 2026 Nabil — Wireframe v1</span>
+        <span>© 2026 Nabil</span>
         <span>$ npm install nabil</span>
       </footer>
     </section>
